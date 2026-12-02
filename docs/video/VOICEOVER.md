@@ -7,7 +7,7 @@ Rule to keep: the video shows the **static mockup** only. It says the working pr
 | # | Time | On screen | Voiceover |
 |---|---|---|---|
 | | | **Introduction** | |
-| 1 | 0:00 – 0:10 | Shetu logo; "Team_Anomaly" | We are Team_Anomaly, two brothers from United International University. This is Shetu. |
+| 1 | 0:00 – 0:10 | Shetu logo; "Team_Anomaly" | We are Team_Anomaly, from United International University. This is Shetu. |
 | 2 | 0:10 – 0:30 | Bank figures from the deck: about 2,000 fewer women in banks in six months | In Bangladesh, women's careers shrink around long leave. When someone goes on maternity leave, the work nobody wrote down gets dropped, colleagues get overloaded, and temporary cover quietly becomes permanent. |
 | | | **How it works and the tech** | |
 | 3 | 0:30 – 0:50 | Mockup: Overview, then the Interview screen | Shetu keeps a job safe while its owner is on leave. It maps the job, holds the role, and guards the return. It works for any planned leave, and never asks why someone is away. |

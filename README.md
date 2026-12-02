@@ -120,7 +120,7 @@ In a pilot, the outcome that matters is the **share of employees in the same or 
 
 ## Team_Anomaly
 
-Ahmad Maruf Hossain (lead) and Mohammad Mahadi Hasan, Computer Science and Engineering, United International University. Two brothers, one product.
+Ahmad Maruf Hossain (lead) and Mohammad Mahadi Hasan, Computer Science and Engineering, United International University.
 
 ## AI and third-party use
 
