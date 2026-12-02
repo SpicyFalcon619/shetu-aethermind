@@ -11,7 +11,7 @@ import {
 type Step = "start" | "interview" | "rolemap" | "cover" | "during" | "return" | "hr";
 
 const STEPS: { id: Step; label: string; stage: string; who: Person | null }[] = [
-  { id: "start", label: "Overview", stage: "", who: null },
+  { id: "start", label: "All leaves", stage: "", who: null },
   { id: "interview", label: "Interview", stage: "Map the job", who: EMPLOYEE },
   { id: "rolemap", label: "Role Map", stage: "Map the job", who: EMPLOYEE },
   { id: "cover", label: "Cover plan", stage: "Hold the role", who: MANAGER },
@@ -53,28 +53,51 @@ function Card({ title, sub, right, children }: { title?: string; sub?: string; r
 
 function Start({ go }: { go: (s: Step) => void }) {
   return (
-    <div className="start">
-      <div className="hero">
-        <Badge size={64} />
-        <h1>Keep the job safe while its owner is on leave.</h1>
-        <p className="lead">
-          Shetu maps a person's real job before a long leave, holds the role fairly while they are away, and guards their return.
-          Built around maternity leave, the hardest case. Works for any planned leave, and never asks why someone is away.
-        </p>
-        <div className="hero-steps">
-          {["Map the job", "Hold the role", "Guard the return"].map((t, i) => (
-            <div key={t} className="hero-step"><span>{i + 1}</span>{t}</div>
-          ))}
+    <div className="home">
+      <div className="home-head">
+        <div>
+          <h1>Leaves at Padma Commercial Bank</h1>
+          <p className="muted">Five planned leaves this year. Two need a decision from you today.</p>
         </div>
-        <button className="btn btn-primary" onClick={() => go("interview")}>Walk through the demo <IconArrow /></button>
+        <button className="btn btn-primary" onClick={() => go("interview")}>Open Tahmina's leave <IconArrow size={16} /></button>
       </div>
-      <div className="callout">
-        <IconInfo />
-        <p>
-          <b>This is a static frontend mockup for Aethermind 2026, Round 1.</b> It has no backend and no AI: every screen replays a
-          scripted case with synthetic data ({ORG}). The working product is built during the 11 to 20 December build window.
-        </p>
+      <div className="home-grid">
+        <section className="card">
+          <header className="card-head"><h2>Needs your decision</h2></header>
+          <ul className="queue">
+            <li>
+              <Avatar p={EMPLOYEE} size={32} />
+              <div><b>Tahmina Rahman</b><p className="muted small">Cover plan waiting for approval · leave starts 12 Jan</p></div>
+              <button className="btn btn-outline btn-sm" onClick={() => go("cover")}>Review plan</button>
+            </li>
+            <li>
+              <Avatar p={{ id: "s", name: "Sharmin Sultana", initials: "SS", role: "" }} size={32} />
+              <div><b>Sharmin Sultana</b><p className="muted small">Back on Sunday · one duty would move to a colleague for good</p></div>
+              <button className="btn btn-outline btn-sm" onClick={() => go("return")}>See return check</button>
+            </li>
+          </ul>
+        </section>
+        <section className="card how">
+          <header className="card-head"><h2>How Shetu handles a leave</h2></header>
+          <dl>
+            <dt>Before leave</dt><dd>The employee describes their job in Bangla, English or Banglish. Shetu builds a Role Map where every duty has evidence.</dd>
+            <dt>During leave</dt><dd>The AI proposes cover; rules check hours, signing limits and coverage before a manager can approve. Colleagues ask the handover, not the person on leave.</dd>
+            <dt>At return</dt><dd>Rules fit the return to what the employee needs, and nothing moves to someone else for good without their agreement.</dd>
+          </dl>
+        </section>
       </div>
+      <section className="card">
+        <header className="card-head"><h2>All leaves</h2><span className="muted small">Shetu never records why someone is on leave</span></header>
+        <table className="table">
+          <thead><tr><th>Employee</th><th>Team</th><th>Stage</th><th>What it needs</th></tr></thead>
+          <tbody>
+            {LEAVES.map((l) => (
+              <tr key={l.name}><td><b>{l.name}</b></td><td>{l.team}</td><td>{l.stage}</td><td><span className={`status ${l.tone}`}>{l.note}</span></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <p className="note"><IconInfo size={14} /> Round 1 mockup for Aethermind 2026: a static frontend that replays one scripted case with synthetic data. No backend and no AI run here; the working product is built from 11 to 20 December.</p>
     </div>
   );
 }
@@ -131,7 +154,7 @@ function RoleMap() {
             <div className="duty-top">
               <div>
                 <b>{d.title}</b>
-                <div className="muted small">{d.frequency} · {d.hours} h a week{d.authority ? ` · approval limit ${d.authority}` : ""}</div>
+                <div className="muted small">{d.frequency} · {d.hours} h a week{d.authority ? ` · signing limit ${d.authority}` : ""}</div>
               </div>
               <EvidenceChip d={d} />
             </div>
@@ -174,7 +197,7 @@ function Cover() {
               const changed = fixed && d.id === "D2";
               return (
                 <tr key={d.id} className={changed ? "row-changed" : ""}>
-                  <td><b>{d.title}</b>{d.authority && <div className="muted small">Approval limit {d.authority}</div>}</td>
+                  <td><b>{d.title}</b>{d.authority && <div className="muted small">Signing limit {d.authority}</div>}</td>
                   <td>{d.hours}</td>
                   <td><span className="holder"><Avatar p={who} size={24} />{who.name}</span></td>
                   <td className="muted small">
@@ -324,7 +347,7 @@ function HrView() {
           <thead><tr><th>Employee</th><th>Team</th><th>Stage</th><th>Needs</th></tr></thead>
           <tbody>
             {LEAVES.map((l) => (
-              <tr key={l.name}><td><b>{l.name}</b></td><td>{l.team}</td><td>{l.stage}</td><td><span className={`chip ${l.tone === "bad" ? "chip-red" : l.tone === "warn" ? "chip-amber" : "chip-green"}`}>{l.note}</span></td></tr>
+              <tr key={l.name}><td><b>{l.name}</b></td><td>{l.team}</td><td>{l.stage}</td><td><span className={`status ${l.tone}`}>{l.note}</span></td></tr>
             ))}
           </tbody>
         </table>
@@ -360,13 +383,12 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand"><Badge /><span className="wordmark">Shetu <span className="bn">সেতু</span></span><span className="org muted">{ORG}</span></div>
-        <span className="pill"><IconInfo size={14} />Static mockup · synthetic data · no backend</span>
+        <span className="muted small">Signed in as Shafiq Ahmed, Branch Credit Manager</span>
       </header>
       <div className="body">
         <nav className="nav">
           {STEPS.map((s, i) => (
-            <button key={s.id} className={`nav-item ${s.id === step ? "active" : ""}`} onClick={() => setStep(s.id)}>
-              <span className="nav-num">{i === 0 ? "·" : i}</span>
+            <button key={s.id} className={`nav-item ${s.id === step ? "active" : ""} ${i === 0 ? "nav-home" : ""}`} onClick={() => setStep(s.id)}>
               <span>
                 <b>{s.label}</b>
                 {s.stage && <small>{s.stage}{s.who ? ` · ${s.who.name.split(" ")[0]}` : ""}</small>}
@@ -388,7 +410,7 @@ export default function App() {
           {step !== "start" && (
             <div className="stepper">
               <button className="btn btn-ghost" disabled={idx <= 1} onClick={() => setStep(STEPS[idx - 1].id)}><IconBack size={16} /> Back</button>
-              <span className="muted small">Step {idx} of {STEPS.length - 1}</span>
+              <span className="muted small">{STEPS[idx + 1] ? `Next: ${STEPS[idx + 1].label}` : "End of the walk-through"}</span>
               <button className="btn btn-primary" disabled={idx >= STEPS.length - 1} onClick={() => setStep(STEPS[idx + 1].id)}>Next <IconArrow size={16} /></button>
             </div>
           )}

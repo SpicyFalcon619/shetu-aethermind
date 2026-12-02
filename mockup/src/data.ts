@@ -31,8 +31,8 @@ export const MANAGER: Person = { id: "shafiq", name: "Shafiq Ahmed", initials: "
 export const HR: Person = { id: "nadia", name: "Nadia Chowdhury", initials: "NC", role: "HR Business Partner" };
 
 export const COLLEAGUES: Person[] = [
-  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, authority: "Up to 5 lakh" },
-  { id: "rumana", name: "Rumana Islam", initials: "RI", role: "Senior Officer, Retail Credit", spare: 6, authority: "Up to 10 lakh" },
+  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, authority: "5 lakh" },
+  { id: "rumana", name: "Rumana Islam", initials: "RI", role: "Senior Officer, Retail Credit", spare: 6, authority: "10 lakh" },
   { id: "sabbir", name: "Sabbir Hossain", initials: "SH", role: "Relationship Officer", spare: 4 },
 ];
 
@@ -72,7 +72,7 @@ export const DUTIES: Duty[] = [
     hours: 1.5,
     frequency: "Several per week",
     notInJd: true,
-    authority: "Up to 10 lakh",
+    authority: "10 lakh",
   },
   {
     id: "D3",
@@ -145,7 +145,7 @@ export function checkPlan(plan: Record<string, string>): Rule[] {
     ? over.map((c) => `${c.name}: ${load[c.id]} h a week needed, ${c.spare} h available`).join("; ")
     : "Nobody is asked for more hours than they said they can spare.";
   const authDetail = authorityGap.length
-    ? authorityGap.map((d) => `${d.title}: ${COLLEAGUES.find((c) => c.id === plan[d.id])?.name} can sign only ${COLLEAGUES.find((c) => c.id === plan[d.id])?.authority ?? "nothing"}`).join("; ")
+    ? authorityGap.map((d) => `${d.title}: ${COLLEAGUES.find((c) => c.id === plan[d.id])?.name} can sign only up to ${COLLEAGUES.find((c) => c.id === plan[d.id])?.authority ?? "nothing"}`).join("; ")
     : "Every approval is covered by someone who holds the same limit.";
   return [
     { code: "Q1", name: "Quotes are real", ok: true, detail: "Every said duty quotes the interview word for word." },
