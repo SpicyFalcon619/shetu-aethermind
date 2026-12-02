@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Shetu · Aethermind 2026 · Team_Anomaly</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --c:#bf092f; --ci:#8e0722; --rose:#f2b8c3; --rs:#fbe7eb; --paper:#f8f4ec; --sand:#efe8db; --line:#e2d8c7; --ink:#222023; --mu:#5f5954; --g:#2f7a4d; --gs:#e2f0e6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .s { width: 1280px; height: 720px; padding: 52px 64px 44px; background: var(--paper); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; }
+  .s:last-child { page-break-after: auto; }
+  .eye { font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 10px; }
+  .eye::before { content: ""; width: 28px; height: 3px; background: var(--c); border-radius: 2px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -1px; margin: 12px 0 0; font-weight: 800; }
+  h1 em { font-style: normal; color: var(--c); }
+  h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.2px; }
+  p { margin: 0; }
+  .mu { color: var(--mu); }
+  .foot { position: absolute; left: 64px; right: 64px; bottom: 18px; display: flex; justify-content: space-between; font-size: 11px; color: var(--mu); }
+  .card { background: #fff; border-radius: 16px; padding: 20px 22px; box-shadow: 0 10px 30px -20px rgba(34,32,35,.35); border: 1px solid rgba(34,32,35,.05); }
+  .grid { display: grid; gap: 18px; }
+  .n { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; color: var(--c); line-height: 1; }
+  .n small { font-size: 18px; letter-spacing: 0; color: var(--ink); font-weight: 700; margin-left: 4px; }
+  .src { font-size: 11px; color: var(--mu); margin-top: 8px; }
+  .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--rs); color: var(--c); border: 1px solid var(--rose); }
+  .tag.g { background: var(--gs); color: var(--g); border-color: #bcdcc6; }
+  .tag.sd { background: var(--sand); color: var(--ink); border-color: var(--line); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: .6px; text-transform: uppercase; color: var(--mu); padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .y { color: var(--g); font-weight: 700; } .x { color: var(--c); font-weight: 700; }
+  img.shot { width: 100%; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 16px 34px -22px rgba(34,32,35,.5); display: block; }
+  .bn { font-family: "Hind Siliguri", sans-serif; }
+  ul { margin: 0; padding-left: 18px; } li { margin: 3px 0; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="s" style="justify-content:center">
+  <div style="display:flex;align-items:center;gap:18px">
+    <img src="../../mockup/public/icon.svg" width="76" height="76" />
+    <div><div style="font-size:54px;font-weight:800;letter-spacing:-2px;line-height:1">Shetu <span class="bn" style="color:var(--c);font-weight:600">সেতু</span></div>
+    <div class="mu" style="font-size:18px;margin-top:6px">AI role continuity for long leave</div></div>
+  </div>
+  <h1 style="font-size:52px;margin-top:40px;max-width:1000px">Keep the job <em>safe</em> while its owner is on leave.</h1>
+  <p class="mu" style="font-size:19px;max-width:900px;margin-top:16px">Before a long leave, Shetu maps the work a person really does. During it, a fair cover plan is checked by rules. At return, nothing in their job moves for good without their agreement.</p>
+  <div style="display:flex;gap:10px;margin-top:28px">
+    <span class="tag">Industry and Enterprise Automation</span><span class="tag sd">UN SDG target 8.5</span><span class="tag sd">Built for maternity leave, works for any planned leave</span>
+  </div>
+  <div class="foot"><span>Team_Anomaly · Ahmad Maruf Hossain (lead) and Mohammad Mahadi Hasan · United International University, CSE</span><span>Aethermind 2026 · Round 1 · 1 / 7</span></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="s">
+  <div class="eye">The problem, in Bangladesh</div>
+  <h1>Women's careers <em>shrink</em> around long leave, and handover is a document and hope.</h1>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:24px">
+    <div class="card"><div class="n">~2,000</div><p style="margin-top:8px;font-weight:600">fewer women staff in banks and financial institutions in the first half of 2025 (37,649 to 35,782)</p><p class="src">Bangladesh Bank gender report, via Prothom Alo and TBS</p></div>
+    <div class="card"><div class="n">9.2<small>%</small></div><p style="margin-top:8px;font-weight:600">of top bank positions held by women (July to December 2022)</p><p class="src">Bangladesh Bank, via The Daily Star</p></div>
+    <div class="card"><div class="n">38.4<small>%</small></div><p style="margin-top:8px;font-weight:600">women's labour force participation, against 80% for men</p><p class="src">BBS Labour Force Survey 2024, via The Daily Star</p></div>
+    <div class="card"><div class="n">1,100</div><p style="margin-top:8px;font-weight:600">applicants for 15 places in a BRAC returnship; motherhood was the top reason for career breaks (25.8%)</p><p class="src">BRAC applicant survey, via TBS</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.2fr 1fr;margin-top:18px;flex:1">
+    <div class="card">
+      <h3>The root cause: nobody owns the job while its owner is away</h3>
+      <ul class="mu" style="font-size:15px">
+        <li><b style="color:var(--ink)">Unwritten work is dropped.</b> Approvals, client relationships and yearly tasks rarely appear in a job description.</li>
+        <li><b style="color:var(--ink)">Cover is guesswork.</b> Some colleagues are quietly overloaded, or handed approvals they are not allowed to sign.</li>
+        <li><b style="color:var(--ink)">Temporary becomes permanent.</b> People return to a smaller job, which is where careers are lost.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Leave is long, protected and planned</h3>
+      <ul class="mu" style="font-size:15px">
+        <li>120 days of maternity leave under the Labour Act (60 + 60, Section 46, as amended in 2026).</li>
+        <li>Banks give 6 months of paid maternity leave (Bangladesh Bank directive).</li>
+        <li>It is known months ahead, so the job can be mapped properly first.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Figures checked against the sources named; we only quote what the source says.</span><span>2 / 7</span></div>
+</section>
+
+<!-- 3. Solution and user flow -->
+<section class="s">
+  <div class="eye">The solution and how people use it</div>
+  <h1>Map the job. Hold the role. <em>Guard the return.</em></h1>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:20px">
+    <div class="card"><span class="tag">1 · Before leave</span><h3 style="margin-top:10px">Map the job</h3><p class="mu" style="font-size:14px">An AI interview in Bangla, English or Banglish, one question at a time, builds a Role Map. Every duty carries evidence: an exact quote, the job description, or a suggestion only the employee can confirm.</p></div>
+    <div class="card"><span class="tag">2 · During leave</span><h3 style="margin-top:10px">Hold the role</h3><p class="mu" style="font-size:14px">The AI proposes cover and explains why. Rules check coverage, each colleague's spare hours and signing authority; approval stays locked until all pass. Colleagues ask the handover instead of calling the person on leave.</p></div>
+    <div class="card"><span class="tag">3 · At return</span><h3 style="margin-top:10px">Guard the return</h3><p class="mu" style="font-size:14px">The employee states what they need (for example, leaving by 4 pm for 8 weeks). Rules find clashes and the AI proposes fixes. Nothing moves to a colleague for good without their agreement.</p></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px">
+    <img class="shot" src="../screens/02-interview-done.png" style="height:250px;object-fit:cover;object-position:top" />
+    <img class="shot" src="../screens/04-cover-fail.png" style="height:250px;object-fit:cover;object-position:top" />
+  </div>
+  <div class="foot"><span>Employee: the person it protects · Manager: the person who uses it most · HR: the customer. Shetu never asks why someone is on leave.</span><span>3 / 7</span></div>
+</section>
+
+<!-- 4. Market and alternatives -->
+<section class="s">
+  <div class="eye">Market, customers and alternatives</div>
+  <h1>First customer: <em>banks</em>, then NGOs and corporate offices.</h1>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr;margin-top:20px;flex:1">
+    <div class="grid" style="grid-template-rows:auto auto 1fr">
+      <div class="card"><div class="n">61</div><p style="font-weight:600;margin-top:6px">scheduled banks, about 213,000 staff, about 17% women</p><p class="src">Bangladesh Bank, via Prothom Alo and TBS</p></div>
+      <div class="card"><h3>Why banks first</h3><p class="mu" style="font-size:14px">Paid 6-month maternity leave, deadline-driven work, client relationships held by one person, and <b style="color:var(--ink)">signing limits</b>: covering an approval with someone who cannot sign it is a real risk no generic planner checks.</p></div>
+      <div class="card"><h3>What we still need to prove</h3><p class="mu" style="font-size:14px">We have not yet interviewed bank managers or HR. In the build window we will run structured interviews and a short survey of managers and returning employees, and report what we find, including what does not fit.</p></div>
+    </div>
+    <div class="card">
+      <h3>What people use today, and what it misses</h3>
+      <table>
+        <thead><tr><th></th><th>Handover doc or Excel</th><th>HR leave module</th><th>Task tool</th><th>ChatGPT</th><th>Shetu</th></tr></thead>
+        <tbody>
+          <tr><td>Finds unwritten duties</td><td class="x">No</td><td class="x">No</td><td class="x">No</td><td>Partly</td><td class="y">Yes, with quotes</td></tr>
+          <tr><td>Every duty owned every day</td><td class="x">No</td><td class="x">No</td><td>Manual</td><td class="x">No</td><td class="y">Rule-checked</td></tr>
+          <tr><td>Stops overload and signing gaps</td><td class="x">No</td><td class="x">No</td><td class="x">No</td><td class="x">No</td><td class="y">Rule-checked</td></tr>
+          <tr><td>Answers questions during leave</td><td>Search the doc</td><td class="x">No</td><td class="x">No</td><td>Invents answers</td><td class="y">Cited or refused</td></tr>
+          <tr><td>Protects the return</td><td class="x">No</td><td class="x">No</td><td class="x">No</td><td class="x">No</td><td class="y">Return guard</td></tr>
+          <tr><td>Audit trail for HR</td><td class="x">No</td><td>Dates only</td><td>Partial</td><td class="x">No</td><td class="y">Every step</td></tr>
+        </tbody>
+      </table>
+      <p class="src" style="margin-top:12px">Then: NGOs (donor reporting, many women in programme roles), telecom and IT, and later garments with a supervisor-led Bangla voice version.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Comparison is our own assessment of typical tools; we will test it against a plain checklist and a general chatbot on the same synthetic cases.</span><span>4 / 7</span></div>
+</section>
+
+<!-- 5. Business model -->
+<section class="s">
+  <div class="eye">Business model and unit economics</div>
+  <h1>HR pays per employee. <em>AI cost per leave is tiny.</em></h1>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:22px">
+    <div class="card"><h3>Who pays</h3><p class="mu" style="font-size:14.5px">The organisation's HR, as B2B software. The value to HR: keep skilled people, avoid dropped deadlines and approval breaches, and show a fair, auditable process.</p></div>
+    <div class="card"><h3>Pricing (hypothesis to test)</h3><p class="mu" style="font-size:14.5px">An annual licence per covered employee, for example <b style="color:var(--ink)">BDT 40 per employee per month</b>, with a free pilot for one branch or department. Small NGOs can pay <b style="color:var(--ink)">per leave case</b> instead.</p></div>
+    <div class="card"><h3>Cost to serve</h3><p class="mu" style="font-size:14.5px">One leave case is a few dozen AI calls. On low-cost open models with a free-tier fallback, that is well under <b style="color:var(--ink)">BDT 50 per case</b> (our estimate). Hosting is shared. A local model option avoids cloud cost for banks that need it.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>Worked example (assumptions, to be validated)</h3>
+    <table>
+      <thead><tr><th>Customer</th><th>Covered staff</th><th>Licence per year</th><th>Leave cases per year (assumed 4%)</th><th>AI cost per year</th><th>Gross margin</th></tr></thead>
+      <tbody>
+        <tr><td>Mid-sized bank</td><td>3,000</td><td>BDT 1,440,000</td><td>about 120</td><td>under BDT 6,000</td><td><b>over 95%</b> before support and sales</td></tr>
+        <tr><td>NGO</td><td>400</td><td>per case: BDT 2,000</td><td>about 16</td><td>under BDT 800</td><td><b>over 90%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px">
+    <div class="card"><h3>Go to market</h3><p class="mu" style="font-size:14px">Free pilot in one bank branch and one NGO department; a case study with measured results; then sell to HR heads, starting with banks that already run women's leadership or returnship programmes.</p></div>
+    <div class="card"><h3>Growth beyond one leave</h3><p class="mu" style="font-size:14px">The confirmed Role Map stays as the role's living record: reused for the next leave, a new hire's onboarding, or a transfer. That makes Shetu useful all year, not only during leave.</p></div>
+  </div>
+  <div class="foot"><span>All prices and rates on this page are hypotheses for the pilot, not results.</span><span>5 / 7</span></div>
+</section>
+
+<!-- 6. Technical feasibility -->
+<section class="s">
+  <div class="eye">Architecture and the 10-day build</div>
+  <h1>The AI proposes. <em>Rules decide.</em> People approve.</h1>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr;margin-top:20px;flex:1">
+    <div class="card">
+      <h3>System</h3>
+      <table>
+        <tbody>
+          <tr><td style="width:150px"><b>Frontend</b></td><td>React and TypeScript (this mockup is the start), works on phones</td></tr>
+          <tr><td><b>Backend</b></td><td>Python FastAPI, typed request and AI-reply schemas, role-based access</td></tr>
+          <tr><td><b>Data</b></td><td>PostgreSQL with pgvector; append-only audit log</td></tr>
+          <tr><td><b>AI roles</b></td><td>An interviewer and a cover planner, coordinated by our own code. Every reply is validated; quotes are checked word for word against the transcript</td></tr>
+          <tr><td><b>Retrieval (RAG)</b></td><td>"Ask the handover": embeddings over the Role Map, transcript and uploaded SOPs; answers cite their source or refuse</td></tr>
+          <tr><td><b>Rules engine</b></td><td>Plain Python checks: coverage, capacity, signing authority, quiet leave, end dates, return guard, manager approval</td></tr>
+          <tr><td><b>Models</b></td><td>One gateway: a fast open model as primary, automatic fallback, and a local-model option so bank data can stay inside</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Build plan, 11 to 20 December (both members commit daily)</h3>
+      <table>
+        <tbody>
+          <tr><td style="width:84px"><b>Days 1–2</b></td><td>Backend, database, sign-in, audit log, model gateway</td></tr>
+          <tr><td><b>Days 3–4</b></td><td>Interview and Role Map with evidence and confirmation</td></tr>
+          <tr><td><b>Days 5–6</b></td><td>Cover planner, rules engine, approval</td></tr>
+          <tr><td><b>Day 7</b></td><td>Ask the handover (retrieval with citations), one-sentence changes</td></tr>
+          <tr><td><b>Day 8</b></td><td>Return fit and return guard, HR view</td></tr>
+          <tr><td><b>Days 9–10</b></td><td>Tests, evaluation on synthetic cases in three languages, deploy, polish</td></tr>
+        </tbody>
+      </table>
+      <p class="src" style="margin-top:10px">Mahadi leads the AI and retrieval work; Maruf leads the backend, rules and frontend. All code is new, written in the build window, open source under MIT.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Round 1 contains only this static frontend mockup and documentation, as the rules require.</span><span>6 / 7</span></div>
+</section>
+
+<!-- 7. SDG and future -->
+<section class="s">
+  <div class="eye">UN SDG impact and what comes next</div>
+  <h1>SDG target <em>8.5</em>: decent work and full employment for women and men.</h1>
+  <div class="card" style="margin-top:20px">
+    <table>
+      <thead><tr><th>Target</th><th>How Shetu helps</th><th>What we measure</th></tr></thead>
+      <tbody>
+        <tr><td><b>8.5</b> (primary)</td><td>People keep their job, at the same level, through long leave</td><td>Share of employees in the same or a better role 12 months after return</td></tr>
+        <tr><td><b>5.5</b></td><td>Returners keep their responsibilities and path to leadership</td><td>Returners who keep or grow their responsibilities; women's retention after leave</td></tr>
+        <tr><td><b>8.8</b></td><td>Labour protections enforced in software: no work sent during leave, no permanent change without consent</td><td>Return-guard flags raised and resolved; duties moved without consent (target: zero)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px">
+    <div class="card"><span class="tag g">Now</span><h3 style="margin-top:10px">Build and pilot</h3><p class="mu" style="font-size:14px">Working product by 20 December; interviews and a survey with managers and returning employees; a free pilot in one bank branch and one NGO.</p></div>
+    <div class="card"><span class="tag sd">Next</span><h3 style="margin-top:10px">Sector packs</h3><p class="mu" style="font-size:14px">The same core with sector packs: NGOs, telecom, hospitals and schools, and garments with a supervisor-led Bangla voice version.</p></div>
+    <div class="card"><span class="tag sd">Later</span><h3 style="margin-top:10px">Every leave, every law</h3><p class="mu" style="font-size:14px">Leave-law rule packs by country, integrations with HR systems, and the Role Map as a living record for onboarding and transfers.</p></div>
+  </div>
+  <div class="foot"><span>Team_Anomaly · github and live mockup links in the submission · All demo data is synthetic</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>
