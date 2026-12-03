@@ -30,7 +30,17 @@ It is built around maternity leave because that is the longest and highest-stake
 
 The Aethermind rules allow only a static frontend and documentation before 11 December 2026. So this repository holds:
 
-- **`mockup/`**, a clickable frontend-only prototype (React, TypeScript, Vite) that replays one complete case at a synthetic bank. Its checks and screens run in the browser on scripted data. **There is no backend, no database and no AI model in it.**
+- **`mockup/`**, a clickable frontend-only prototype (React, TypeScript, Vite) of one complete case at a synthetic bank. **There is no backend, no database and no AI model in it.** What is scripted and what is computed:
+
+  | Scripted (stands in for the AI, built 11 to 20 Dec) | Computed live in your browser |
+  |---|---|
+  | The interview questions and answers | All eight plan rules (Q1, Q2, C1 to C5, G1) on the current state |
+  | The AI's cover proposal and its reasons | Hours per colleague against their spare hours |
+  | The handover answers and the refusal | Signing limits compared as taka amounts |
+  | The meaning of the change report | Re-checking the plan after a change |
+  | The English and Bangla return explanation | The audit trail of every decision you make |
+
+  Try it: change any owner on the cover plan (or set "No owner"), remove or confirm duties on the Role Map, and the rules react. Decisions are kept while you move between screens; "Restart the walk-through" resets them.
 - **`docs/deck/`**, the 7-page pitch deck.
 - **`docs/screens/`**, screenshots of every step.
 - **`DESIGN.md`**, the design rules every screen, slide and video follows.
@@ -48,13 +58,13 @@ Tahmina Rahman, Senior Officer in SME Credit at *Padma Commercial Bank* (a synth
 | ![Role Map](docs/screens/03-rolemap.png) | **Role Map.** She confirms her own map. A suggested duty ("coaching new officers") counts only after she says yes. |
 | ![Cover plan, failing](docs/screens/04-cover-fail.png) | **Cover plan.** The AI's proposal gives Arif 5 hours a week (he has 4) and a 10 lakh signing duty (his limit is 5 lakh). Two rules fail, so approval is locked. |
 | ![Cover plan, approved](docs/screens/06-cover-approved.png) | **Fixed and approved.** Shafiq moves the signing duty to Rumana, who holds the same limit. Every rule passes. |
-| ![Ask the handover](docs/screens/08-during-ask.png) | **Ask the handover.** Rumana asks which template to use and gets an answer with its sources. A question the handover cannot answer is refused and goes to Shafiq, never to Tahmina. |
+| ![Ask the handover](docs/screens/08-during-ask.png) | **Ask the handover.** Rumana asks how the monthly report is sent and gets an answer with its sources. A question the handover cannot answer is refused and goes to Shafiq, never to Tahmina. |
 | ![Return](docs/screens/10-return.png) | **Return.** Rules find where her return needs clash with her duties and propose fixes. The return guard stops a duty moving to Sabbir for good without her decision. |
 | ![HR view](docs/screens/12-hr.png) | **HR view.** Every leave across the bank, and an audit trail of who decided what and why. |
 
 ## The rules
 
-The AI only proposes. These checks, in plain Python in the build, decide:
+The AI only proposes. These checks decide. In the mockup they run in the browser on the current state; in the build they become plain Python on the server:
 
 | Rule | Checks | Why it matters |
 |---|---|---|
@@ -117,6 +127,22 @@ On synthetic cases with answer keys (the same cases for every method):
 - **Manager effort:** minutes from a finished interview to an approved plan.
 
 In a pilot, the outcome that matters is the **share of employees in the same or a better role 12 months after return** (UN SDG target 8.5).
+
+## Sources for the figures in the deck
+
+The problem slide puts four separate measures side by side. They come from different sources and years; they are not one group followed over time.
+
+| Figure | Source |
+|---|---|
+| 66.7% of girls passed SSC (boys 57.9%) | SSC 2026 results, reported by Prothom Alo and Dhaka Tribune |
+| 38.4% of women in the labour force (men 80%) | Bangladesh Bureau of Statistics, Labour Force Survey 2024 |
+| 17% of bank staff are women | Bangladesh Bank, gender equality reports (2025) |
+| 9.2% of top bank positions held by women | Bangladesh Bank, July to December 2022 |
+| 37,649 to 35,782 women in banks and financial institutions, January to June 2025 | Bangladesh Bank, reported by Prothom Alo and The Business Standard |
+| 25.8% of 1,100 returnship applicants named motherhood as the reason for their career break | BRAC applicant survey, reported by The Business Standard |
+| 213,000 staff across 61 banks | Bangladesh Bank |
+
+Prices, revenue and AI cost on the business slide are **projections and assumptions**, not results. We have no customers or pilots yet.
 
 ## Team_Anomaly
 

@@ -17,7 +17,7 @@ These rules apply to every Shetu project: the Software Engineering Lab app, the 
 | Pill navigation, pill buttons | Buttons with **6px** corners, flat fill. Navigation: plain text items; the active one gets ink text and a 2px crimson bar on its left edge |
 | Numbered circles (1, 2, 3 in a dot), "Step 2 of 6", 01 / 02 / 03 | Order shown by position and words. A real ordered list if the order matters |
 | Tiny uppercase letter-spaced labels (eyebrows, table headers in caps) | Sentence case at 13px or more, in the muted colour |
-| A coloured or highlighted "accent word" inside a headline | One colour per headline. The words carry the emphasis |
+| A coloured or highlighted "accent word" inside an app headline | One colour per headline. The words carry the emphasis. (The pitch deck may set one closing phrase per headline in crimson: the team's deck style) |
 | Shadows on cards at rest, glows, gradients, glass or blur | Flat surfaces. Separate them with a 1px `#E2D8C7` line or one step of background tone. A shadow only on what truly floats (a dialog, a menu) |
 | Icons in tinted squares or circles; rows of identical icon cards | Plain content: the real numbers, the real names, the real interface |
 | Generic words: "Items", "Records", "Status", "Welcome back", "Seamless", "Empower" | The words of the trade: "Needs your approval", "Back on 10 May", "Signing limit 10 lakh" |
@@ -36,7 +36,7 @@ These rules apply to every Shetu project: the Software Engineering Lab app, the 
 ## Slides and video
 
 - One idea per slide, stated in the headline (two lines at most), with the proof under it: a large real screen, a sourced number, or a table.
-- No eyebrow labels over titles, no pill tags, no rows of identical boxes, no highlighted accent word.
+- No eyebrow labels over titles, no pill tags, no rows of identical boxes. At most one crimson closing phrase per headline (the team's deck style), never a single highlighted word.
 - Sources in small grey type at the foot of the slide they support.
 
 ## Checking

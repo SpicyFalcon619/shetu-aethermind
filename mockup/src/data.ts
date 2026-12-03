@@ -1,5 +1,6 @@
 // Synthetic demo data for the static mockup. Every person, organisation and figure is invented.
-// No backend and no AI run in this mockup: the screens replay a scripted walk-through.
+// No backend and no AI run in this mockup. The interview, the AI proposal and the handover answers
+// are scripted; the rule checks below are real calculations, run in the browser on the current state.
 
 export type Evidence = "said" | "documented" | "suggested";
 
@@ -12,7 +13,8 @@ export type Duty = {
   hours: number; // average hours per week
   frequency: string;
   notInJd: boolean;
-  authority?: string; // an approval limit the covering person must hold
+  signNeeded?: number; // taka: whoever holds this duty must be allowed to sign this much
+  dueInLeave: boolean; // false when the duty does not fall due between the leave dates
 };
 
 export type Person = {
@@ -21,26 +23,23 @@ export type Person = {
   initials: string;
   role: string;
   spare?: number; // spare hours per week during the leave (answered by the colleague)
-  authority?: string;
+  signLimit?: number; // taka
+  tone?: number; // avatar colour
 };
 
 export const ORG = "Padma Commercial Bank (synthetic)";
 
-export const EMPLOYEE: Person = { id: "tahmina", name: "Tahmina Rahman", initials: "TR", role: "Senior Officer, SME Credit" };
-export const MANAGER: Person = { id: "shafiq", name: "Shafiq Ahmed", initials: "SA", role: "Branch Credit Manager" };
-export const HR: Person = { id: "nadia", name: "Nadia Chowdhury", initials: "NC", role: "HR Business Partner" };
+export const EMPLOYEE: Person = { id: "tahmina", name: "Tahmina Rahman", initials: "TR", role: "Senior Officer, SME Credit", tone: 0 };
+export const MANAGER: Person = { id: "shafiq", name: "Shafiq Ahmed", initials: "SA", role: "Branch Credit Manager", tone: 1 };
+export const HR: Person = { id: "nadia", name: "Nadia Chowdhury", initials: "NC", role: "HR Business Partner", tone: 2 };
 
 export const COLLEAGUES: Person[] = [
-  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, authority: "5 lakh" },
-  { id: "rumana", name: "Rumana Islam", initials: "RI", role: "Senior Officer, Retail Credit", spare: 6, authority: "10 lakh" },
-  { id: "sabbir", name: "Sabbir Hossain", initials: "SH", role: "Relationship Officer", spare: 4 },
+  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, signLimit: 500_000, tone: 3 },
+  { id: "rumana", name: "Rumana Islam", initials: "RI", role: "Senior Officer, Retail Credit", spare: 6, signLimit: 1_000_000, tone: 4 },
+  { id: "sabbir", name: "Sabbir Hossain", initials: "SH", role: "Relationship Officer", spare: 4, signLimit: 0, tone: 5 },
 ];
 
-export const LEAVE = {
-  start: "12 Jan 2027",
-  end: "10 May 2027",
-  weeks: 17,
-};
+export const LEAVE = { start: "12 Jan 2027", end: "10 May 2027", weeks: 17 };
 
 export const INTERVIEW = [
   { who: "ai", text: "Assalamu alaikum, Tahmina. Let's map the work you really do, so your colleagues can hold it while you're away. What do you do every month that has a fixed deadline?" },
@@ -55,147 +54,126 @@ export const INTERVIEW = [
 ];
 
 export const DUTIES: Duty[] = [
-  {
-    id: "D1",
-    title: "Monthly SME portfolio report to head office",
-    evidence: "said",
-    quote: "Protimash er 5 tarikh er moddhe head office e SME portfolio report pathai",
-    hours: 2,
-    frequency: "Monthly, by the 5th",
-    notInJd: true,
-  },
-  {
-    id: "D2",
-    title: "Sign SME loan disbursements up to 10 lakh",
-    evidence: "said",
-    quote: "10 lakh porjonto loan disbursement ami sign kori",
-    hours: 1.5,
-    frequency: "Several per week",
-    notInJd: true,
-    authority: "10 lakh",
-  },
-  {
-    id: "D3",
-    title: "Weekly calls with six key SME clients",
-    evidence: "said",
-    quote: "Amar 6 ta boro SME client ache, tader shathe proti shoptahe phone e kotha boli",
-    hours: 2,
-    frequency: "Weekly",
-    notInJd: true,
-  },
-  {
-    id: "D4",
-    title: "Thursday overdue-loan watchlist review",
-    evidence: "said",
-    quote: "Brihoshpotibar overdue list dekhi",
-    hours: 1.5,
-    frequency: "Every Thursday",
-    notInJd: true,
-  },
-  {
-    id: "D5",
-    title: "Quarterly SME return to the regulator",
-    evidence: "documented",
-    source: "Job description, line 7",
-    hours: 1,
-    frequency: "Quarterly",
-    notInJd: false,
-  },
-  {
-    id: "D6",
-    title: "Annual audit file preparation",
-    evidence: "said",
-    quote: "December e audit file o ami ready kori",
-    hours: 0.5,
-    frequency: "Yearly, December",
-    notInJd: true,
-  },
-  {
-    id: "D7",
-    title: "Coaching new credit officers on file checks",
-    evidence: "suggested",
-    source: "Often comes with the senior officer role. Only Tahmina can confirm",
-    hours: 1,
-    frequency: "Weekly",
-    notInJd: false,
-  },
+  { id: "D1", title: "Monthly SME portfolio report to head office", evidence: "said", quote: "Protimash er 5 tarikh er moddhe head office e SME portfolio report pathai", hours: 2, frequency: "Monthly, by the 5th", notInJd: true, dueInLeave: true },
+  { id: "D2", title: "Sign SME loan disbursements up to 10 lakh", evidence: "said", quote: "10 lakh porjonto loan disbursement ami sign kori", hours: 1.5, frequency: "Several per week", notInJd: true, signNeeded: 1_000_000, dueInLeave: true },
+  { id: "D3", title: "Weekly calls with six key SME clients", evidence: "said", quote: "Amar 6 ta boro SME client ache, tader shathe proti shoptahe phone e kotha boli", hours: 2, frequency: "Weekly", notInJd: true, dueInLeave: true },
+  { id: "D4", title: "Thursday overdue-loan watchlist review", evidence: "said", quote: "Brihoshpotibar overdue list dekhi", hours: 1.5, frequency: "Every Thursday", notInJd: true, dueInLeave: true },
+  { id: "D5", title: "Quarterly SME return to the regulator", evidence: "documented", source: "Job description: \"Submit the quarterly SME return\"", hours: 1, frequency: "Quarterly (one falls due in April)", notInJd: false, dueInLeave: true },
+  { id: "D6", title: "Annual audit file preparation", evidence: "said", quote: "December e audit file o ami ready kori", hours: 0.5, frequency: "Yearly, December", notInJd: true, dueInLeave: false },
+  { id: "D7", title: "Coaching new credit officers on file checks", evidence: "suggested", source: "Often comes with the senior officer role. Only Tahmina can confirm it", hours: 1, frequency: "Weekly", notInJd: false, dueInLeave: true },
 ];
 
-// Cover plan: first the AI proposal (one rule fails twice), then the manager's fix.
+// The AI planner's proposal (scripted in this mockup). It gives the 10 lakh signing duty to Arif.
 export const PROPOSAL: Record<string, { to: string; why: string }> = {
   D1: { to: "arif", why: "Already prepares the retail half of the same monthly report." },
   D2: { to: "arif", why: "Handles disbursement files daily and knows the SME clients." },
   D3: { to: "sabbir", why: "Relationship officer for three of the six clients." },
   D4: { to: "arif", why: "Sits on the Thursday review as the second reviewer." },
   D5: { to: "rumana", why: "Filed the retail version of the same return last quarter." },
-  D6: { to: "rumana", why: "Prepared last year's retail audit file." },
   D7: { to: "rumana", why: "Most senior officer on the floor after Tahmina." },
 };
 
-export const FIXED: Record<string, string> = { ...Object.fromEntries(Object.entries(PROPOSAL).map(([k, v]) => [k, v.to])), D2: "rumana" };
+export type Plan = Record<string, string | null>;
+export const PROPOSED_PLAN: Plan = Object.fromEntries(Object.entries(PROPOSAL).map(([k, v]) => [k, v.to]));
 
 export type Rule = { code: string; name: string; ok: boolean; detail: string };
 
-export function checkPlan(plan: Record<string, string>): Rule[] {
-  const load: Record<string, number> = {};
-  for (const d of DUTIES) load[plan[d.id]] = (load[plan[d.id]] ?? 0) + d.hours;
-  const over = COLLEAGUES.filter((c) => (load[c.id] ?? 0) > (c.spare ?? 0));
-  const authorityGap = DUTIES.filter((d) => d.authority && COLLEAGUES.find((c) => c.id === plan[d.id])?.authority !== d.authority);
-  const capDetail = over.length
-    ? over.map((c) => `${c.name}: ${load[c.id]} h a week needed, ${c.spare} h available`).join("; ")
-    : "Nobody is asked for more hours than they said they can spare.";
-  const authDetail = authorityGap.length
-    ? authorityGap.map((d) => `${d.title}: ${COLLEAGUES.find((c) => c.id === plan[d.id])?.name} can sign only up to ${COLLEAGUES.find((c) => c.id === plan[d.id])?.authority ?? "nothing"}`).join("; ")
-    : "Every approval is covered by someone who holds the same limit.";
-  return [
-    { code: "Q1", name: "Quotes are real", ok: true, detail: "Every said duty quotes the interview word for word." },
-    { code: "Q2", name: "Employee confirmed", ok: true, detail: "Suggested duties count only after Tahmina confirms them." },
-    { code: "C1", name: "Full coverage", ok: true, detail: "Every duty has an owner on every day of the leave." },
-    { code: "C2", name: "Capacity", ok: over.length === 0, detail: capDetail },
-    { code: "C3", name: "Signing authority", ok: authorityGap.length === 0, detail: authDetail },
-    { code: "C4", name: "Quiet leave", ok: true, detail: "Nothing is ever sent to the person on leave." },
-    { code: "C5", name: "Cover ends", ok: true, detail: `Every assignment ends on ${LEAVE.end}.` },
-    { code: "G1", name: "Manager approves", ok: true, detail: "Only Shafiq can approve the plan." },
-  ];
+/** Tk 10,00,000 style. */
+export function taka(n: number) {
+  return `Tk ${new Intl.NumberFormat("en-IN").format(n)}`;
 }
 
-export function loadOf(plan: Record<string, string>, who: string) {
-  return DUTIES.filter((d) => plan[d.id] === who).reduce((s, d) => s + d.hours, 0);
+const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+const employeeWords = norm(INTERVIEW.filter((m) => m.who === "me").map((m) => m.text).join(" "));
+
+/** The duties that need cover: due during the leave, not removed, and (if suggested) confirmed. */
+export function plannedDuties(confirmed: Record<string, boolean>, removed: Record<string, boolean>) {
+  return DUTIES.filter((d) => d.dueInLeave && !removed[d.id] && (d.evidence !== "suggested" || confirmed[d.id]));
+}
+
+export function loadOf(plan: Plan, who: string, duties: Duty[]) {
+  return duties.filter((d) => plan[d.id] === who).reduce((s, d) => s + d.hours, 0);
+}
+
+/** The eight plan rules, computed from the current state. G1 is checked again on the approve button. */
+export function checkPlan(plan: Plan, confirmed: Record<string, boolean>, removed: Record<string, boolean>, viewer: Person): Rule[] {
+  const duties = plannedDuties(confirmed, removed);
+  const kept = DUTIES.filter((d) => !removed[d.id]);
+  const byId = (id: string | null) => COLLEAGUES.find((c) => c.id === id);
+
+  const fake = kept.filter((d) => d.evidence === "said" && !employeeWords.includes(norm(d.quote ?? "")));
+  const unconfirmed = kept.filter((d) => !confirmed[d.id]);
+  const uncovered = duties.filter((d) => !byId(plan[d.id] ?? null));
+  const over = COLLEAGUES.filter((c) => loadOf(plan, c.id, duties) > (c.spare ?? 0));
+  const cannotSign = duties.filter((d) => d.signNeeded && (byId(plan[d.id] ?? null)?.signLimit ?? 0) < d.signNeeded);
+  const toAbsent = duties.filter((d) => plan[d.id] === EMPLOYEE.id);
+  const pendingSuggestions = DUTIES.filter((d) => d.evidence === "suggested" && !confirmed[d.id] && !removed[d.id]);
+
+  return [
+    {
+      code: "Q1", name: "Quotes are real", ok: fake.length === 0,
+      detail: fake.length ? `Not found in the interview: ${fake.map((d) => d.title).join(", ")}.` : `All ${kept.filter((d) => d.evidence === "said").length} quoted duties match Tahmina's words in the interview.`,
+    },
+    {
+      code: "Q2", name: "Employee confirmed", ok: unconfirmed.length === 0,
+      detail: unconfirmed.length
+        ? `Tahmina has not confirmed ${unconfirmed.length} ${unconfirmed.length === 1 ? "duty" : "duties"} on her Role Map yet.`
+        : "Tahmina confirmed every duty on her Role Map.",
+    },
+    {
+      code: "C1", name: "Full coverage", ok: uncovered.length === 0,
+      detail: uncovered.length
+        ? `No owner: ${uncovered.map((d) => d.title).join(", ")}.`
+        : `All ${duties.length} duties due during the leave have an owner.${pendingSuggestions.length ? " An unconfirmed suggestion is left out until Tahmina says yes." : ""}`,
+    },
+    {
+      code: "C2", name: "Capacity", ok: over.length === 0,
+      detail: over.length
+        ? over.map((c) => `${c.name}: ${loadOf(plan, c.id, duties)} h a week needed, ${c.spare} h available`).join("; ") + "."
+        : "Nobody is asked for more hours than they said they can spare.",
+    },
+    {
+      code: "C3", name: "Signing authority", ok: cannotSign.length === 0,
+      detail: cannotSign.length
+        ? cannotSign.map((d) => { const p = byId(plan[d.id] ?? null); return `${d.title} needs ${taka(d.signNeeded!)}; ${p ? `${p.name} can sign ${p.signLimit ? `up to ${taka(p.signLimit)}` : "nothing"}` : "nobody holds it"}`; }).join("; ") + "."
+        : "Every signing duty is held by someone allowed to sign that amount.",
+    },
+    {
+      code: "C4", name: "Quiet leave", ok: toAbsent.length === 0,
+      detail: toAbsent.length ? "Work is assigned to Tahmina while she is away." : "Nothing is assigned or sent to Tahmina while she is away.",
+    },
+    {
+      code: "C5", name: "Cover ends", ok: true,
+      detail: `Every assignment runs ${LEAVE.start} to ${LEAVE.end} and ends on the return date.`,
+    },
+    {
+      code: "G1", name: "Manager approves", ok: viewer.id === MANAGER.id,
+      detail: viewer.id === MANAGER.id ? "You are Shafiq, Tahmina's manager: only you can approve." : `Only Shafiq can approve; you are viewing as ${viewer.name.split(" ")[0]}.`,
+    },
+  ];
 }
 
 export const ASK = [
   {
     q: "Head office report ta kon template e pathate hoy?",
     answer:
-      "Use the SME portfolio template (SME-PR-3) and send it to the head office SME desk by the 5th. Tahmina adds the overdue list from the Thursday review as the last tab.",
-    sources: ["Interview, turn 2: \"Protimash er 5 tarikh er moddhe head office e SME portfolio report pathai\"", "Uploaded SOP: SME Monthly Reporting, section 2"],
+      "Send the SME portfolio report to the head office SME desk by the 5th of each month. Tahmina said she sends it herself; the template name is not in her handover, so check last month's file in the shared drive.",
+    sources: ["Role Map: Monthly SME portfolio report to head office", "Interview, answer 1: \"Protimash er 5 tarikh er moddhe head office e SME portfolio report pathai\""],
     refused: false,
   },
   {
     q: "Rahman Traders er overdraft limit ki baranor kotha chilo?",
-    answer: "This is not in Tahmina's handover. I have sent your question to Shafiq. Tahmina will not be contacted while she is on leave.",
+    answer: "This is not in Tahmina's handover. Your question has been passed to Shafiq. Tahmina will not be contacted while she is on leave.",
     sources: [],
     refused: true,
   },
 ];
 
-export const RETURN_NEEDS = [
-  "For the first 8 weeks, leave by 4:00 pm",
-  "No field visits until week 8",
-  "Work from home on Sundays",
-];
+export const RETURN_NEEDS = ["For the first 8 weeks, leave by 4:00 pm", "No field visits until week 8", "Work from home on Sundays"];
 
 export const CLASHES = [
-  {
-    duty: "Thursday overdue-loan watchlist review",
-    clash: "The review runs 4:00 to 5:30 pm on Thursdays.",
-    fix: "Move the review to 11:00 am on Thursdays for weeks 1 to 8.",
-  },
-  {
-    duty: "Weekly calls with six key SME clients",
-    clash: "Two clients expect a site visit every month.",
-    fix: "Tahmina keeps the calls; Sabbir does the two site visits until week 8, then hands them back.",
-  },
+  { duty: "Thursday overdue-loan watchlist review", clash: "The review runs 4:00 to 5:30 pm on Thursdays.", fix: "Move the review to 11:00 am on Thursdays for weeks 1 to 8." },
+  { duty: "Weekly calls with six key SME clients", clash: "Two clients expect a site visit every month.", fix: "Tahmina keeps the calls; Sabbir does the two site visits until week 8, then hands them back." },
 ];
 
 export const LEAVES = [
