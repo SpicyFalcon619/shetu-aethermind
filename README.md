@@ -7,6 +7,7 @@ AI role continuity for long leave · Team_Anomaly · Aethermind 2026</p>
 <p align="center">
 <a href="https://spicyfalcon619.github.io/shetu-aethermind/">Live mockup</a> ·
 <a href="docs/deck/Shetu-Team_Anomaly-Aethermind-2026.pdf">Pitch deck (PDF)</a> ·
+<a href="https://youtu.be/viMv0rCeotc">Video (3 min)</a> ·
 <a href="DESIGN.md">Design rules</a>
 </p>
 
@@ -43,6 +44,8 @@ The Aethermind rules allow only a static frontend and documentation before 11 De
   Try it: change any owner on the cover plan (or set "No owner"), remove or confirm duties on the Role Map, and the rules react. Decisions are kept while you move between screens; "Restart the walk-through" resets them.
 - **`docs/deck/`**, the 7-page pitch deck.
 - **`docs/screens/`**, screenshots of every step.
+- **`docs/video/`**, the video script and its captions.
+- **`video/`**, only the tooling that renders the pitch video from the mockup screenshots (Remotion). It contains no Shetu product code.
 - **`DESIGN.md`**, the design rules every screen, slide and video follows.
 
 All backend, database, retrieval and AI code is written during the build window (11 to 20 December), committed daily from each member's own GitHub account.
