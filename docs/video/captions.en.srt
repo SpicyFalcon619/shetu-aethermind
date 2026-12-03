@@ -1,0 +1,139 @@
+1
+00:00:01,100 --> 00:00:05,100
+We are Team_Anomaly, from United International University.
+
+2
+00:00:05,600 --> 00:00:06,900
+And this is Shetu.
+
+3
+00:00:07,500 --> 00:00:11,300
+In Bangladesh, women’s careers shrink around long leave.
+
+4
+00:00:11,800 --> 00:00:16,900
+When someone goes on maternity leave, the work nobody wrote down gets dropped.
+
+5
+00:00:17,300 --> 00:00:23,100
+Colleagues get overloaded, and temporary cover quietly becomes permanent.
+
+6
+00:00:25,600 --> 00:00:29,200
+Shetu keeps a job safe while its owner is on leave.
+
+7
+00:00:29,700 --> 00:00:34,000
+It maps the job, holds the role, and guards the return.
+
+8
+00:00:34,900 --> 00:00:40,100
+It works for any planned leave, and never asks why someone is away.
+
+9
+00:00:40,900 --> 00:00:46,100
+Tahmina, a bank officer, describes her job in her own words,
+
+10
+00:00:46,300 --> 00:00:48,600
+in Bangla, English, or both.
+
+11
+00:00:49,200 --> 00:00:52,700
+Shetu asks one question at a time,
+
+12
+00:00:52,600 --> 00:00:56,800
+and finds five duties missing from her job description,
+
+13
+00:00:57,400 --> 00:01:00,800
+each with her exact words as evidence.
+
+14
+00:01:01,500 --> 00:01:05,000
+Her manager asks Shetu for a cover plan,
+
+15
+00:01:05,100 --> 00:01:08,200
+and the AI suggests a colleague for each duty.
+
+16
+00:01:08,500 --> 00:01:10,150
+But rules decide.
+
+17
+00:01:10,600 --> 00:01:14,500
+Arif would need five hours a week. He has four.
+
+18
+00:01:14,900 --> 00:01:18,200
+He cannot sign ten-lakh loans,
+
+19
+00:01:18,100 --> 00:01:20,950
+and he prepares those loan files himself,
+
+20
+00:01:20,800 --> 00:01:26,500
+so he would approve his own work, and the approval stays locked.
+
+21
+00:01:27,900 --> 00:01:30,500
+The manager moves one duty to Rumana.
+
+22
+00:01:31,400 --> 00:01:34,700
+Every rule passes, and the plan is approved.
+
+23
+00:01:35,300 --> 00:01:40,500
+During the leave, colleagues ask the handover instead of calling Tahmina.
+
+24
+00:01:41,300 --> 00:01:43,500
+Answers come with sources,
+
+25
+00:01:43,600 --> 00:01:46,900
+and if it is not in the handover, Shetu says so.
+
+26
+00:01:47,500 --> 00:01:55,100
+We will build it in ten days with React, FastAPI and PostgreSQL.
+
+27
+00:01:55,700 --> 00:01:58,900
+Two AI roles, an interviewer and a planner,
+
+28
+00:01:58,700 --> 00:02:03,500
+are checked by a rules engine, with retrieval for cited answers.
+
+29
+00:02:04,000 --> 00:02:10,000
+This supports SDG target 8.5: decent work for women and men.
+
+30
+00:02:10,500 --> 00:02:15,000
+At return, nothing moves to someone else for good without her agreement.
+
+31
+00:02:14,850 --> 00:02:20,300
+We will measure how many people are in the same role a year later.
+
+32
+00:02:22,000 --> 00:02:24,400
+Handover tools write a document.
+
+33
+00:02:24,900 --> 00:02:30,000
+Shetu holds the job, for maternity leave and for the yearly leave banks require.
+
+34
+00:02:31,400 --> 00:02:35,600
+Next, a free pilot in a bank branch and an NGO.
+
+35
+00:02:36,200 --> 00:02:40,200
+Because the job you come back to should be the job you left.
