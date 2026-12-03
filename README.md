@@ -34,7 +34,7 @@ The Aethermind rules allow only a static frontend and documentation before 11 De
 
   | Scripted (stands in for the AI, built 11 to 20 Dec) | Computed live in your browser |
   |---|---|
-  | The interview questions and answers | All eight plan rules (Q1, Q2, C1 to C5, G1) on the current state |
+  | The interview questions and answers | All nine plan rules (Q1, Q2, C1 to C6, G1) on the current state |
   | The AI's cover proposal and its reasons | Hours per colleague against their spare hours |
   | The handover answers and the refusal | Signing limits compared as taka amounts |
   | The meaning of the change report | Re-checking the plan after a change |
@@ -56,7 +56,7 @@ Tahmina Rahman, Senior Officer in SME Credit at *Padma Commercial Bank* (a synth
 | ![All leaves](docs/screens/00-start.png) | **All leaves.** The manager's home: what needs a decision today, and every leave by stage. |
 | ![Interview](docs/screens/02-interview-done.png) | **Interview.** Tahmina answers in Banglish. Five of the seven duties Shetu finds are not in her job description, each kept with her exact words. |
 | ![Role Map](docs/screens/03-rolemap.png) | **Role Map.** She confirms her own map. A suggested duty ("coaching new officers") counts only after she says yes. |
-| ![Cover plan, failing](docs/screens/04-cover-fail.png) | **Cover plan.** The AI's proposal gives Arif 5 hours a week (he has 4) and a 10 lakh signing duty (his limit is 5 lakh). Two rules fail, so approval is locked. |
+| ![Cover plan, failing](docs/screens/04-cover-fail.png) | **Cover plan.** The AI's proposal gives Arif 5 hours a week (he has 4) and a 10 lakh signing duty (his limit is 5 lakh), and he prepares those same disbursement files himself. Three rules fail, so approval is locked. |
 | ![Cover plan, approved](docs/screens/06-cover-approved.png) | **Fixed and approved.** Shafiq moves the signing duty to Rumana, who holds the same limit. Every rule passes. |
 | ![Ask the handover](docs/screens/08-during-ask.png) | **Ask the handover.** Rumana asks how the monthly report is sent and gets an answer with its sources. A question the handover cannot answer is refused and goes to Shafiq, never to Tahmina. |
 | ![Return](docs/screens/10-return.png) | **Return.** Rules find where her return needs clash with her duties and propose fixes. The return guard stops a duty moving to Sabbir for good without her decision. |
@@ -75,6 +75,7 @@ The AI only proposes. These checks decide. In the mockup they run in the browser
 | C3 Signing authority | An approval duty goes only to someone with the same signing limit | No compliance breach while the owner is away |
 | C4 Quiet leave | Nothing is ever sent to the person on leave | The leave is really leave |
 | C5 Cover ends | Every assignment ends on the return date | Temporary stays temporary |
+| C6 Maker and checker apart | Nobody is given the approval of work they prepare themselves | Cover never breaks a bank's internal controls |
 | R1 Return guard | A duty can stay with a colleague only with the employee's agreement | The job she returns to is the job she left |
 | G1 Manager approves | Only the manager can approve a plan | A person decides, not the model |
 
@@ -128,6 +129,17 @@ On synthetic cases with answer keys (the same cases for every method):
 
 In a pilot, the outcome that matters is the **share of employees in the same or a better role 12 months after return** (UN SDG target 8.5).
 
+## What already exists, and what is new
+
+AI handover tools such as [Flamekeeper](https://www.useflamekeeper.com/), [OakHive](https://oakhive.ai/), [Sensay](https://sensay.io/) and [Torch](https://ks-agents.com/offboarding/) already interview a person who is leaving and write a handover document; Flamekeeper also covers extended leave. Parental-leave services such as [Parentaly](https://parentaly.medium.com/introducing-parentaly-the-new-way-to-prepare-for-and-return-from-your-parental-leave-5025bb85aa95) coach people through a coverage and return plan. HR software in Bangladesh (MiHCM, PeopleDesk) records leave and approvals. So an AI interview on its own is not our claim.
+
+What we found no tool doing (from public pages, December 2026):
+
+- **Checking the cover plan before anyone approves it**: spare hours, full coverage, signing limits in taka, and maker and checker kept apart, so cover never breaks a bank's controls.
+- **Keeping the person on leave undisturbed by rule**: questions the handover cannot answer go to the manager, never to them.
+- **Guarding the return**: nothing moves to a colleague for good without the employee's agreement, and a lighter start can be planned with the colleagues who covered.
+- **Working in Bangla, English and Banglish** for Bangladeshi banks and NGOs, with a local-model option, and never asking why someone is away. That also covers the yearly mandatory leave banks require.
+
 ## Sources for the figures in the deck
 
 The problem slide puts four separate measures side by side. They come from different sources and years; they are not one group followed over time.
@@ -139,7 +151,8 @@ The problem slide puts four separate measures side by side. They come from diffe
 | 17% of bank staff are women | Bangladesh Bank, gender equality reports (2025) |
 | 9.2% of top bank positions held by women | Bangladesh Bank, July to December 2022 |
 | 37,649 to 35,782 women in banks and financial institutions, January to June 2025 | Bangladesh Bank, reported by Prothom Alo and The Business Standard |
-| 25.8% of 1,100 returnship applicants named motherhood as the reason for their career break | BRAC applicant survey, reported by The Business Standard |
+| 36% of about 1,200 women applying to BRAC's returnship had left a job because of motherhood (38.8% because of other family duties) | BRAC Bridge Returnship, reported by [Dhaka Tribune](https://www.dhakatribune.com/bangladesh/404782/brac%C2%A0bridge%C2%A0returnship%C2%A0program-helps-women) |
+| Banks must send staff on a yearly mandatory leave | Bangladesh Bank, BRPD Circular 15 (25 Oct 2018), "Employee Transfer and Mandatory Annual Leave" (in Bangla) |
 | 213,000 staff across 61 banks | Bangladesh Bank |
 
 Prices, revenue and AI cost on the business slide are **projections and assumptions**, not results. We have no customers or pilots yet.

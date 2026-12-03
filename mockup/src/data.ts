@@ -14,6 +14,7 @@ export type Duty = {
   frequency: string;
   notInJd: boolean;
   signNeeded?: number; // taka: whoever holds this duty must be allowed to sign this much
+  approves?: string; // the work this duty checks; whoever prepares that work must not approve it (maker-checker)
   dueInLeave: boolean; // false when the duty does not fall due between the leave dates
 };
 
@@ -24,6 +25,7 @@ export type Person = {
   role: string;
   spare?: number; // spare hours per week during the leave (answered by the colleague)
   signLimit?: number; // taka
+  prepares?: string[]; // work this person prepares in their own job (they are its maker)
   tone?: number; // avatar colour
 };
 
@@ -34,7 +36,7 @@ export const MANAGER: Person = { id: "shafiq", name: "Shafiq Ahmed", initials: "
 export const HR: Person = { id: "nadia", name: "Nadia Chowdhury", initials: "NC", role: "HR Business Partner", tone: 2 };
 
 export const COLLEAGUES: Person[] = [
-  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, signLimit: 500_000, tone: 3 },
+  { id: "arif", name: "Arif Hasan", initials: "AH", role: "Credit Officer", spare: 4, signLimit: 500_000, tone: 3, prepares: ["SME disbursement files"] },
   { id: "rumana", name: "Rumana Islam", initials: "RI", role: "Senior Officer, Retail Credit", spare: 6, signLimit: 1_000_000, tone: 4 },
   { id: "sabbir", name: "Sabbir Hossain", initials: "SH", role: "Relationship Officer", spare: 4, signLimit: 0, tone: 5 },
 ];
@@ -55,7 +57,7 @@ export const INTERVIEW = [
 
 export const DUTIES: Duty[] = [
   { id: "D1", title: "Monthly SME portfolio report to head office", evidence: "said", quote: "Protimash er 5 tarikh er moddhe head office e SME portfolio report pathai", hours: 2, frequency: "Monthly, by the 5th", notInJd: true, dueInLeave: true },
-  { id: "D2", title: "Sign SME loan disbursements up to 10 lakh", evidence: "said", quote: "10 lakh porjonto loan disbursement ami sign kori", hours: 1.5, frequency: "Several per week", notInJd: true, signNeeded: 1_000_000, dueInLeave: true },
+  { id: "D2", title: "Sign SME loan disbursements up to 10 lakh", evidence: "said", quote: "10 lakh porjonto loan disbursement ami sign kori", hours: 1.5, frequency: "Several per week", notInJd: true, signNeeded: 1_000_000, approves: "SME disbursement files", dueInLeave: true },
   { id: "D3", title: "Weekly calls with six key SME clients", evidence: "said", quote: "Amar 6 ta boro SME client ache, tader shathe proti shoptahe phone e kotha boli", hours: 2, frequency: "Weekly", notInJd: true, dueInLeave: true },
   { id: "D4", title: "Thursday overdue-loan watchlist review", evidence: "said", quote: "Brihoshpotibar overdue list dekhi", hours: 1.5, frequency: "Every Thursday", notInJd: true, dueInLeave: true },
   { id: "D5", title: "Quarterly SME return to the regulator", evidence: "documented", source: "Job description: \"Submit the quarterly SME return\"", hours: 1, frequency: "Quarterly (one falls due in April)", notInJd: false, dueInLeave: true },
@@ -95,7 +97,7 @@ export function loadOf(plan: Plan, who: string, duties: Duty[]) {
   return duties.filter((d) => plan[d.id] === who).reduce((s, d) => s + d.hours, 0);
 }
 
-/** The eight plan rules, computed from the current state. G1 is checked again on the approve button. */
+/** The nine plan rules, computed from the current state. G1 is checked again on the approve button. */
 export function checkPlan(plan: Plan, confirmed: Record<string, boolean>, removed: Record<string, boolean>, viewer: Person): Rule[] {
   const duties = plannedDuties(confirmed, removed);
   const kept = DUTIES.filter((d) => !removed[d.id]);
@@ -107,6 +109,7 @@ export function checkPlan(plan: Plan, confirmed: Record<string, boolean>, remove
   const over = COLLEAGUES.filter((c) => loadOf(plan, c.id, duties) > (c.spare ?? 0));
   const cannotSign = duties.filter((d) => d.signNeeded && (byId(plan[d.id] ?? null)?.signLimit ?? 0) < d.signNeeded);
   const toAbsent = duties.filter((d) => plan[d.id] === EMPLOYEE.id);
+  const selfCheck = duties.filter((d) => d.approves && byId(plan[d.id] ?? null)?.prepares?.includes(d.approves));
   const pendingSuggestions = DUTIES.filter((d) => d.evidence === "suggested" && !confirmed[d.id] && !removed[d.id]);
 
   return [
@@ -147,6 +150,12 @@ export function checkPlan(plan: Plan, confirmed: Record<string, boolean>, remove
       detail: `Every assignment runs ${LEAVE.start} to ${LEAVE.end} and ends on the return date.`,
     },
     {
+      code: "C6", name: "Maker and checker apart", ok: selfCheck.length === 0,
+      detail: selfCheck.length
+        ? selfCheck.map((d) => `${byId(plan[d.id] ?? null)?.name} prepares ${d.approves} and would also approve them (${d.title})`).join("; ") + "."
+        : "Nobody approves work they prepare themselves.",
+    },
+    {
       code: "G1", name: "Manager approves", ok: viewer.id === MANAGER.id,
       detail: viewer.id === MANAGER.id ? "You are Shafiq, Tahmina's manager: only you can approve." : `Only Shafiq can approve; you are viewing as ${viewer.name.split(" ")[0]}.`,
     },
@@ -181,5 +190,6 @@ export const LEAVES = [
   { name: "Farzana Akhter", team: "Treasury", stage: "During leave", note: "1 change waiting", tone: "warn" },
   { name: "Mehedi Karim", team: "IT Operations", stage: "Before leave", note: "Interview 60% done", tone: "ok" },
   { name: "Sharmin Sultana", team: "Retail Credit", stage: "Return", note: "Return guard: 1 flag", tone: "bad" },
+  { name: "Kamal Uddin", team: "Cash and Remittance", stage: "During leave", note: "Yearly mandatory leave, 10 days · cover in place", tone: "ok" },
   { name: "Kamrul Islam", team: "Trade Finance", stage: "Closed", note: "Returned to the same role", tone: "ok" },
 ];

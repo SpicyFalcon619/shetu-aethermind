@@ -95,7 +95,7 @@ function Start({ s, go }: Props) {
       <div className="home-head">
         <div>
           <h1>Leaves at Padma Commercial Bank</h1>
-          <p className="muted">Five planned leaves this year. {s.approved ? "One needs" : "Two need"} a decision from you.</p>
+          <p className="muted">Six planned leaves this year, including a yearly mandatory leave. {s.approved ? "One needs" : "Two need"} a decision from you.</p>
         </div>
         <button className="btn btn-primary" onClick={() => go("interview")}>Open Tahmina's leave <IconArrow size={16} /></button>
       </div>
@@ -121,7 +121,7 @@ function Start({ s, go }: Props) {
           <header className="card-head"><h2>How Shetu handles a leave</h2></header>
           <dl>
             <dt>Before leave</dt><dd>The employee describes their job in Bangla, English or Banglish. Shetu builds a Role Map where every duty has evidence.</dd>
-            <dt>During leave</dt><dd>The AI proposes cover; rules check hours, signing limits and coverage before a manager can approve. Colleagues ask the handover, not the person on leave.</dd>
+            <dt>During leave</dt><dd>The AI proposes cover; rules check hours, signing limits, maker and checker, and coverage before a manager can approve. Colleagues ask the handover, not the person on leave.</dd>
             <dt>At return</dt><dd>Rules fit the return to what the employee needs, and nothing moves to someone else for good without their agreement.</dd>
           </dl>
         </section>
@@ -338,6 +338,7 @@ function Cover({ s, set, go }: Props) {
               <li><b>Duty:</b> {whyDuty.title} ({whyDuty.hours} h a week, evidence: {whyDuty.evidence})</li>
               <li><b>The AI's reason:</b> {PROPOSAL[whyDuty.id].why}{changed(whyDuty.id) ? ` That was for ${person(PROPOSAL[whyDuty.id].to)?.name}; Shafiq changed the owner.` : ""}</li>
               {whyOwner && <li><b>Load:</b> {loadOf(s.plan, whyOwner.id, duties)} of {whyOwner.spare} spare hours a week</li>}
+              {whyOwner && whyDuty.approves && <li><b>Maker and checker:</b> {whyOwner.prepares?.includes(whyDuty.approves) ? `${first(whyOwner)} prepares ${whyDuty.approves}; approving them too would break maker-checker` : `${first(whyOwner)} does not prepare ${whyDuty.approves}`}</li>}
               {whyOwner && whyDuty.signNeeded && <li><b>Signing:</b> {first(whyOwner)} can sign {whyOwner.signLimit ? `up to ${taka(whyOwner.signLimit)}` : "nothing"}; this needs {taka(whyDuty.signNeeded)}</li>}
               <li><b>Rules now:</b> {rules.map((r) => `${r.code} ${r.ok ? "pass" : "fail"}`).join(", ")}</li>
               <li><b>Decision:</b> {s.approved ? "Approved by Shafiq Ahmed" : "Waiting for the manager"}</li>
@@ -463,7 +464,7 @@ function HrView({ s }: Props) {
   return (
     <div className="grid-hr">
       <div className="kpis">
-        {[["5", "Leaves this year"], [String(needs), "Need attention"], ["0", "Duties dropped"], ["1 of 1", "Closed leaves back in the same role"]].map(([v, l]) => (
+        {[["6", "Leaves this year"], [String(needs), "Need attention"], ["0", "Duties dropped"], ["1 of 1", "Closed leaves back in the same role"]].map(([v, l]) => (
           <div key={l} className="kpi"><b>{v}</b><span>{l}</span></div>
         ))}
       </div>
