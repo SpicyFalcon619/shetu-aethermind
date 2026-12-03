@@ -1,4 +1,9 @@
-<p align="center"><img src="mockup/public/icon.svg" width="72" alt="Shetu mark: an arch bridge" /></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/shetu-logo-dark.svg">
+    <img src="docs/brand/shetu-logo.svg" alt="Shetu logo: a crimson arch bridge" width="160">
+  </picture>
+</p>
 
 <h1 align="center">Shetu (সেতু)</h1>
 <p align="center"><b>The job you come back to should be the job you left.</b><br/>
