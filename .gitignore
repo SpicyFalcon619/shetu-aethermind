@@ -5,3 +5,6 @@ dist/
 *.log
 .DS_Store
 docs/deck/Shetu-Aethermind-2026-Team_Anomaly.pdf
+
+# Rendered videos (over GitHub size limit; the YouTube upload is the shared copy)
+*.mp4
