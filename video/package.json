@@ -1,0 +1,24 @@
+{
+  "name": "shetu-aethermind-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "capture": "node capture/capture.cjs",
+    "render": "remotion render ShetuAethermind out/Shetu-Team_Anomaly-Aethermind-2026.mp4 --crf=16 --color-space=bt709 --image-format=png --audio-bitrate=192k"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.545",
+    "@remotion/google-fonts": "^4.0.545",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.545"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@types/react": "^19.3.0",
+    "playwright": "1.56.1",
+    "typescript": "^7.0.2"
+  }
+}
