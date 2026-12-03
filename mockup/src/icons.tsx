@@ -17,6 +17,13 @@ export const IconSearch = ({ size }: P) => (<svg {...s(size)}><circle cx="11" cy
 export const IconUsers = ({ size }: P) => (<svg {...s(size)}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" /></svg>);
 export const IconInfo = ({ size }: P) => (<svg {...s(size)}><circle cx="12" cy="12" r="10" /><path d="M12 16v-4M12 8h.01" /></svg>);
 export const IconRefresh = ({ size }: P) => (<svg {...s(size)}><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5" /></svg>);
+export const IconGrid = ({ size }: P) => (<svg {...s(size)}><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg>);
+export const IconChat = ({ size }: P) => (<svg {...s(size)}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" /></svg>);
+export const IconList = ({ size }: P) => (<svg {...s(size)}><path d="M9 6h11M9 12h11M9 18h11" /><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2" /></svg>);
+export const IconSwap = ({ size }: P) => (<svg {...s(size)}><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7" /></svg>);
+export const IconCalendar = ({ size }: P) => (<svg {...s(size)}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>);
+export const IconReturn = ({ size }: P) => (<svg {...s(size)}><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" /></svg>);
+export const IconChart = ({ size }: P) => (<svg {...s(size)}><path d="M3 3v18h18" /><path d="M7 16v-4M12 16V8M17 16v-7" /></svg>);
 
 export const Badge = ({ size = 34 }: P) => (
   <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">

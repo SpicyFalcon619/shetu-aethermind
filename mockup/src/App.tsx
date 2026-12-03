@@ -1,14 +1,18 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   ASK, CLASHES, COLLEAGUES, DUTIES, EMPLOYEE, HR, INTERVIEW, LEAVE, LEAVES, MANAGER, ORG, PROPOSAL, PROPOSED_PLAN,
   RETURN_NEEDS, checkPlan, loadOf, plannedDuties, taka, type Duty, type Person, type Plan,
 } from "./data";
 import {
-  Badge, IconArrow, IconBack, IconBulb, IconCheck, IconDoc, IconInfo, IconLock, IconMic, IconQuote, IconRefresh, IconSearch,
-  IconSend, IconShield, IconUsers, IconX,
+  Badge, IconArrow, IconBack, IconBulb, IconCalendar, IconChart, IconChat, IconCheck, IconDoc, IconGrid, IconInfo, IconList, IconLock,
+  IconMic, IconQuote, IconRefresh, IconReturn, IconSearch, IconSend, IconShield, IconSwap, IconX,
 } from "./icons";
 
 type Step = "start" | "interview" | "rolemap" | "cover" | "during" | "return" | "hr";
+
+const ICON: Record<Step, ReactNode> = {
+  start: <IconGrid />, interview: <IconChat />, rolemap: <IconList />, cover: <IconSwap />, during: <IconCalendar />, return: <IconReturn />, hr: <IconChart />,
+};
 
 const STEPS: { id: Step; label: string; title: string; stage: string; who: Person | null }[] = [
   { id: "start", label: "All leaves", title: "", stage: "", who: null },
@@ -509,27 +513,37 @@ export default function App() {
     return: <Return {...p} />,
     hr: <HrView {...p} />,
   };
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [step]);
   return (
     <div className="app">
-      <header className="topbar">
-        <div className="brand"><Badge /><span className="wordmark">Shetu <span className="bn">সেতু</span></span><span className="org muted">{ORG}</span></div>
-        <span className="muted small">Synthetic demo data</span>
-      </header>
-      <div className="body">
-        <nav className="nav">
+      <aside className="side">
+        <div className="brand">
+          <Badge size={36} />
+          <span><span className="wordmark">Shetu <span className="bn">সেতু</span></span><span className="org">Padma Commercial Bank</span></span>
+        </div>
+        <nav className="nav" aria-label="Walk-through">
+          <p className="nav-label">Tahmina's leave</p>
           {STEPS.map((x, i) => (
-            <button key={x.id} className={`nav-item ${x.id === step ? "active" : ""} ${i === 0 ? "nav-home" : ""}`} onClick={() => setStep(x.id)}>
+            <button key={x.id} aria-current={x.id === step ? "page" : undefined} className={`nav-item ${x.id === step ? "active" : ""} ${i === 0 ? "nav-home" : ""}`} onClick={() => setStep(x.id)}>
+              <span className="nav-icon">{ICON[x.id]}</span>
               <span>
                 <b>{x.label}</b>
                 {x.stage && <small>{x.stage}{x.who ? ` · ${first(x.who)}` : ""}</small>}
               </span>
             </button>
           ))}
-          <div className="nav-note">
-            <span><IconUsers size={14} /> The AI proposes, rules check, people decide.</span>
-            <button className="link" onClick={() => { setS(START); setStep("start"); }}>Restart the walk-through</button>
-          </div>
         </nav>
+        <div className="decides">
+          <p className="decides-head"><IconShield size={15} /> How Shetu decides</p>
+          <p>AI proposes, rules check, people decide. Shetu never asks why someone is away and never ranks people.</p>
+          <button className="link" onClick={() => { setS(START); setStep("start"); }}>Restart the walk-through</button>
+        </div>
+      </aside>
+      <div className="content">
+        <header className="topbar">
+          <span className="org-line">{ORG.replace(" (synthetic)", "")}</span>
+          <span className="demo-tag">Synthetic demo data</span>
+        </header>
         <main className="main">
           {cur.who && (
             <>
